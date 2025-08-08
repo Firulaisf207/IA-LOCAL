@@ -1,0 +1,86 @@
+<Window x:Class="AuroraAI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AuroraAI"
+        mc:Ignorable="d"
+        Title="AURORA AI" Height="720" Width="500"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFEAEAEA">
+
+    <Window.Resources>
+        <local:AuthorToColorConverter x:Key="AuthorToColorConverter"/>
+        <local:AuthorToAlignmentConverter x:Key="AuthorToAlignmentConverter"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#FFFFFFFF" BorderBrush="#FFDCDCDC" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                <Image Source="Assets/logo.png" Height="30" Width="30" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock Text="AURORA AI" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Chat History -->
+        <ScrollViewer Grid.Row="1" x:Name="ChatScrollViewer" VerticalScrollBarVisibility="Auto" Margin="10">
+            <ItemsControl x:Name="ChatHistory" ItemsSource="{Binding ChatMessages}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border CornerRadius="10" Padding="10" Margin="5"
+                                Background="{Binding Author, Converter={StaticResource AuthorToColorConverter}}"
+                                HorizontalAlignment="{Binding Author, Converter={StaticResource AuthorToAlignmentConverter}}">
+                            <TextBlock Text="{Binding Content}" TextWrapping="Wrap" />
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Input Area -->
+        <Border Grid.Row="2" BorderBrush="#FFDCDCDC" BorderThickness="0,1,0,0" Padding="10" Background="#FFFFFFFF">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="UserInputTextBox" Grid.Column="0"
+                         FontSize="14"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         MaxHeight="100"
+                         BorderThickness="1"
+                         BorderBrush="#FFDCDCDC"
+                         Padding="5"
+                         VerticalContentAlignment="Center"
+                         KeyDown="UserInputTextBox_KeyDown"/>
+
+                <Button x:Name="SendButton" Grid.Column="1"
+                        Content="Send"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Background="#FF007ACC"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Padding="15,8"
+                        Margin="10,0,0,0"
+                        Click="SendButton_Click">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
