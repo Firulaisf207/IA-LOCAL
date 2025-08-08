@@ -10,14 +10,35 @@
 
   <ItemGroup>
     <None Remove="Assets\logo.png" />
+    <None Remove="Assets\Square150x150Logo.png" />
+    <None Remove="Assets\Square44x44Logo.png" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.Text.Json" Version="8.0.3" />
+    <PackageReference Include="System.Text.Json" Version="8.0.4" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Assets\logo.png" />
+    <Content Include="Assets\Square150x150Logo.png" />
+    <Content Include="Assets\Square44x44Logo.png" />
   </ItemGroup>
+
+  <!-- MSIX Installer Settings -->
+  <PropertyGroup>
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <PackageCertificateThumbprint></PackageCertificateThumbprint>
+    <AppxPackageOutput>./Installer/</AppxPackageOutput>
+
+    <!-- App Manifest Properties -->
+    <AppxManifest-DisplayName>AURORA AI</AppxManifest-DisplayName>
+    <AppxManifest-PublisherDisplayName>YourName</AppxManifest-PublisherDisplayName>
+    <AppxManifest-Logo>Assets\Square44x44Logo.png</AppxManifest-Logo>
+    <AppxManifest-VisualElements_Square150x150Logo>Assets\Square150x150Logo.png</AppxManifest-VisualElements_Square150x150Logo>
+    <AppxManifest-VisualElements_Square44x44Logo>Assets\Square44x44Logo.png</AppxManifest-VisualElements_Square44x44Logo>
+    <AppxManifest-VisualElements_SplashScreenImage>Assets\logo.png</AppxManifest-VisualElements_SplashScreenImage>
+  </PropertyGroup>
 
 </Project>
